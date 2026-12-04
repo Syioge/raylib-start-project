@@ -1,0 +1,11 @@
+/build/
+/cmake-build-*/
+/.vs/
+/.vscode/.cache/
+*.exe
+*.dll
+*.a
+*.o
+*.obj
+*.user
+*.suo
