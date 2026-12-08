@@ -10,11 +10,6 @@ set(RAYLIB_INSTALL_DIR "D:/game_engine_libraries/raylib" CACHE PATH
     "Root directory of the raylib installation")
 set(RAYGUI_INSTALL_DIR "D:/game_engine_libraries/raygui" CACHE PATH
     "Root directory of the raygui installation")
-set(FLECS_INSTALL_DIR "D:/game_engine_libraries/flecs" CACHE PATH
-    "Root directory of the Flecs installation")
-set(BOX2D_INSTALL_DIR "D:/game_engine_libraries/box2d" CACHE PATH
-    "Root directory of the Box2D installation")
-
 find_package(raylib 6.2 CONFIG REQUIRED
     PATHS "${RAYLIB_INSTALL_DIR}/lib/cmake/raylib"
     NO_DEFAULT_PATH
@@ -25,23 +20,25 @@ find_package(raygui 5.0 CONFIG REQUIRED
     NO_DEFAULT_PATH
 )
 
-find_package(flecs CONFIG REQUIRED
-    PATHS "${FLECS_INSTALL_DIR}/lib/cmake/flecs"
-    NO_DEFAULT_PATH
+add_executable(raylib_starter
+    src/main.c
+    src/game.c
 )
-
-find_package(box2d 3.3 CONFIG REQUIRED
-    PATHS "${BOX2D_INSTALL_DIR}/lib/cmake/box2d"
-    NO_DEFAULT_PATH
-)
-
-add_executable(raylib_starter src/main.c)
 target_link_libraries(raylib_starter PRIVATE
     raylib
     raygui::raygui
-    flecs::flecs_static
-    box2d::box2d
 )
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(cardstorm_logic_tests
+        tests/game_test.c
+        src/game.c
+    )
+    target_include_directories(cardstorm_logic_tests PRIVATE src)
+    target_link_libraries(cardstorm_logic_tests PRIVATE raylib)
+    add_test(NAME cardstorm_logic_tests COMMAND cardstorm_logic_tests)
+endif()
 
 add_custom_target(raylib_starter_assets ALL
     COMMAND ${CMAKE_COMMAND} -E copy_directory

@@ -14,9 +14,7 @@
                 "MinGW Makefiles",
                 "-DCMAKE_BUILD_TYPE=Debug",
                 "-DRAYLIB_INSTALL_DIR=D:/game_engine_libraries/raylib",
-                "-DRAYGUI_INSTALL_DIR=D:/game_engine_libraries/raygui",
-                "-DFLECS_INSTALL_DIR=D:/game_engine_libraries/flecs",
-                "-DBOX2D_INSTALL_DIR=D:/game_engine_libraries/box2d"
+                "-DRAYGUI_INSTALL_DIR=D:/game_engine_libraries/raygui"
             ],
             "problemMatcher": []
         },
